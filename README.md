@@ -1,10 +1,16 @@
 # 🐾 Cat Run
 
-A **minimal ink-on-paper** endless runner — and you can **swap your runner between cats and memes mid-jump**. Clean line-art, one pop of colour, and a day → night world that inverts as you go. Built for phones and desktop, with the controls living in a thumb-friendly bar **below** the play area.
+Cat Run is a free browser endless runner game for phone and desktop players, where you jump and duck past obstacles and swap your runner between cat and meme emoji mid-jump.
+
+![Cat Run start screen: ink-on-paper endless runner with a heart-eyes cat runner, a global top-three leaderboard, and DUCK, SWAP and JUMP buttons below the play area](docs/screenshot.png)
+
+Live demo: https://cozy-cat-cafe.vercel.app
+
+It is a **minimal ink-on-paper** endless runner — and you can **swap your runner between cats and memes mid-jump**. Clean line-art, one pop of colour, and a day → night world that inverts as you go. Built for phones and desktop, with the controls living in a thumb-friendly bar **below** the play area.
 
 > _(Formerly "Cozy Cat Café Run". URL & repo slug stay `cozy-cat-cafe`.)_
 
-**Play:** https://cozy-cat-cafe.vercel.app
+## Features
 
 - Crisp monochrome design language: ink silhouettes on warm paper, a single dashed ground line, monospace score — restrained and readable
 - **Day ↔ night inversion**: the whole world flips from ink-on-paper to glowing line-art-on-espresso as distance climbs
@@ -21,6 +27,18 @@ A **minimal ink-on-paper** endless runner — and you can **swap your runner bet
 Built by [SimonSaysGiveMeSmile](https://github.com/SimonSaysGiveMeSmile).
 
 **Controls:** `Space/↑/tap` jump · `↓` duck · `C` swap (Shift+C back) · `M` mute · `P` pause
+
+## Getting started
+
+The game is one self-contained `index.html` with no build step and no dependencies:
+
+```bash
+git clone https://github.com/SimonSaysGiveMeSmile/cozy-cat-cafe.git
+cd cozy-cat-cafe
+open index.html        # or serve the folder with any static server
+```
+
+Opened over `file://` the game is fully playable offline; the online leaderboard only works when deployed with the `/api` functions (see below).
 
 ## Online features
 
@@ -44,3 +62,16 @@ All three suites load the real `index.html` in headless Chrome (DevTools Protoco
 - `online.js` — customization + leaderboard client: custom-emoji add/cap/persist, `applyBoard` parsing, ghost replay safety (no crash on tiny/partial tracks), `boardModel` podium (medals / your-row / off-podium own-row), board rendering across every branch, offline no-op. Runs over `file://`, so it never touches the network.
 
 Requires Chrome (`CHROME_BIN` overrides the path).
+
+## Project structure
+
+```
+index.html        the whole game: HTML, CSS and vanilla JavaScript on a Canvas
+api/scores.js     Vercel Function: GET/POST /api/scores (leaderboard + ghost tracks)
+api/_store.js     reads/writes catrun.json in the GitHub data repo
+tests/            headless-Chrome test suites (run.js, gameplay.js, online.js)
+```
+
+## License
+
+MIT (as declared in `package.json`).

@@ -1,0 +1,21 @@
+# Cat Run
+
+> Cat Run (formerly "Cozy Cat Café Run", repo cozy-cat-cafe) is a free, minimal ink-on-paper endless runner game that plays in the browser on phones and desktop. You jump and duck past obstacles, swap your runner between cat and meme emoji at any time (even mid-jump), and race faint "ghosts" of the top runs on a global online leaderboard as the world inverts from day to night.
+
+- What it is: an open-source HTML5 Canvas browser game
+- Features: 12 cat and meme emoji runners plus any custom emoji, day/night inversion, vibe meter tiers (COZY, TOASTY, GOLDEN, PURR), global leaderboard with medals, racing ghosts, mobile-first DUCK / SWAP / JUMP buttons, keyboard controls, prefers-reduced-motion support
+- Stack: a single self-contained index.html (vanilla JavaScript + Canvas); leaderboard on Vercel Functions that store a JSON file in a GitHub repo
+- Controls: Space / Up / tap to jump, Down to duck, C to swap, M to mute, P to pause
+- Play it: https://cozy-cat-cafe.vercel.app
+- License: MIT
+
+## Docs
+- [README](https://github.com/SimonSaysGiveMeSmile/cozy-cat-cafe/blob/main/README.md): features, controls, online leaderboard design and tests
+- [Game](https://github.com/SimonSaysGiveMeSmile/cozy-cat-cafe/blob/main/index.html): the whole game in one file
+- [Leaderboard API](https://github.com/SimonSaysGiveMeSmile/cozy-cat-cafe/blob/main/api/scores.js): GET/POST /api/scores, ghosts and rate limiting
+
+## Optional
+- [Data store](https://github.com/SimonSaysGiveMeSmile/cozy-cat-cafe/blob/main/api/_store.js): reads and writes catrun.json in the data repo
+- [Frame-timing tests](https://github.com/SimonSaysGiveMeSmile/cozy-cat-cafe/blob/main/tests/run.js)
+- [Gameplay tests](https://github.com/SimonSaysGiveMeSmile/cozy-cat-cafe/blob/main/tests/gameplay.js)
+- [Online and leaderboard tests](https://github.com/SimonSaysGiveMeSmile/cozy-cat-cafe/blob/main/tests/online.js)
